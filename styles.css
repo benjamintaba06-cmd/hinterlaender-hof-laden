@@ -131,3 +131,11 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 .payment-return-notice{margin:18px auto;padding:16px 20px;max-width:980px;border:1px solid #d9e2d4;border-radius:10px;background:#f1f6ed;color:#294a35;font-size:14px;line-height:1.6}
 .product-meta button:disabled{background:#e5e2d8;color:#77796f;cursor:not-allowed}
 @media(max-width:520px){.cart-actions{grid-template-columns:1fr}.cart-actions button{min-height:50px}.payment-return-notice{margin:12px;padding:14px}}
+
+/* Individual cart item removal */
+.cart-item-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:12px;padding:14px 16px;margin:10px 0;border:1px solid #e8e5da;border-radius:12px;background:#fbfaf6}
+.cart-item-name{min-width:0;overflow-wrap:anywhere}
+.cart-remove{grid-column:1/-1;justify-self:end;border:0;background:transparent;color:#9a493d;text-decoration:underline;text-underline-offset:3px;font:600 12px 'DM Sans',sans-serif;padding:5px 2px;cursor:pointer}
+.cart-remove:hover{color:#713329}
+.cart-remove:focus-visible{outline:2px solid #9a493d;outline-offset:3px;border-radius:4px}
+@media(max-width:560px){.cart-item-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}.cart-item-row .cart-line-price{grid-column:1}.cart-item-row strong{grid-column:2;grid-row:2}.cart-remove{grid-column:1/-1}}
