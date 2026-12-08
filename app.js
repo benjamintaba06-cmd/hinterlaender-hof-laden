@@ -27,7 +27,7 @@
   }
   function renderCart() {
     count.textContent=cart.reduce((n,x)=>n+x.qty,0);
-    document.getElementById("cart-items").innerHTML=cart.length?cart.map(x=>`<p><span>${safe(x.name)}</span><span class="cart-qty">${x.qty} ${x.name==="Ziegenfleisch"?"kg":"×"}</span><span class="cart-line-price">${money(x.price)}</span><strong>= ${money(x.price*x.qty)}</strong></p>`).join(""):'<p>Dein Warenkorb ist noch leer.</p>';
+    document.getElementById("cart-items").innerHTML=cart.length?cart.map(x=>`<div class="cart-item-row"><span class="cart-item-name">${safe(x.name)}</span><span class="cart-qty">${x.qty} ${x.name==="Ziegenfleisch"?"kg":"×"}</span><span class="cart-line-price">${money(x.price)}</span><strong>= ${money(x.price*x.qty)}</strong><button type="button" class="cart-remove" data-remove="${safe(x.id)}" aria-label="${safe(x.name)} aus dem Warenkorb entfernen" title="Produkt entfernen">Entfernen</button></div>`).join(""):'<p>Dein Warenkorb ist noch leer.</p>';
     document.getElementById("cart-total").textContent=money(cart.reduce((n,x)=>n+x.price*x.qty,0));
     const actions=document.getElementById("cart-actions");
     actions.hidden=!cart.length;
@@ -39,6 +39,13 @@
     document.getElementById("go-checkout").disabled=mixed;
     if(mixed) status.textContent="Das TABA-Monatsabo und Hofladenprodukte bitte getrennt bestellen.";
   }
+  document.getElementById("cart-items").addEventListener("click",e=>{
+    const button=e.target.closest("[data-remove]");
+    if(!button)return;
+    const id=button.dataset.remove;
+    cart=cart.filter(item=>String(item.id)!==String(id));
+    renderCart();
+  });
   grid.addEventListener("click",e=>{
     const id=e.target.closest("[data-add]")?.dataset.add;
     if(!id)return;
