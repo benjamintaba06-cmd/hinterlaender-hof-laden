@@ -139,3 +139,8 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 .cart-remove:hover{color:#713329}
 .cart-remove:focus-visible{outline:2px solid #9a493d;outline-offset:3px;border-radius:4px}
 @media(max-width:560px){.cart-item-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}.cart-item-row .cart-line-price{grid-column:1}.cart-item-row strong{grid-column:2;grid-row:2}.cart-remove{grid-column:1/-1}}
+
+/* Checkout mode visibility must override all generic form display rules */
+#taba-checkout-fields[hidden],#goods-checkout-fields[hidden]{display:none!important}
+#taba-checkout-fields:not([hidden]){display:block}
+#goods-checkout-fields:not([hidden]){display:grid}
