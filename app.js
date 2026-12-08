@@ -71,12 +71,16 @@
   document.getElementById("go-checkout").addEventListener("click",()=>{
     if(!cart.length)return;
     if(!cartIsTaba()&&!cartIsGoods()){status.textContent="Bitte Monatsabo und Hofladenprodukte getrennt bestellen.";return;}
-    checkoutForm.hidden=false;
     const taba=cartIsTaba();
-    document.getElementById("taba-checkout-fields").hidden=!taba;
-    document.getElementById("goods-checkout-fields").hidden=taba;
     const tabaFields=document.getElementById("taba-checkout-fields");
     const goodsFields=document.getElementById("goods-checkout-fields");
+    // Reset both checkout modes explicitly so a previous subscription form can never remain visible for shop goods.
+    checkoutForm.reset();
+    checkoutForm.hidden=false;
+    tabaFields.hidden=!taba;
+    tabaFields.style.display=taba?"block":"none";
+    goodsFields.hidden=taba;
+    goodsFields.style.display=taba?"none":"grid";
     tabaFields.querySelectorAll("input").forEach(el=>el.required=taba && (el.type!=="checkbox" || true));
     goodsFields.querySelectorAll("input").forEach(el=>el.required=!taba);
     status.textContent="";
