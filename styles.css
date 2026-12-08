@@ -144,3 +144,9 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 #taba-checkout-fields[hidden],#goods-checkout-fields[hidden]{display:none!important}
 #taba-checkout-fields:not([hidden]){display:block}
 #goods-checkout-fields:not([hidden]){display:grid}
+
+/* Hard mode gate: only the matching checkout section can be visible */
+#checkout-form[data-mode="goods"] #taba-checkout-fields,
+#checkout-form[data-mode="subscription"] #goods-checkout-fields{display:none!important}
+#checkout-form[data-mode="goods"] #goods-checkout-fields{display:grid!important}
+#checkout-form[data-mode="subscription"] #taba-checkout-fields{display:block!important}
