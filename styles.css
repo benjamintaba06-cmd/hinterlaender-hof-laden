@@ -150,3 +150,11 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 #checkout-form[data-mode="subscription"] #goods-checkout-fields{display:none!important}
 #checkout-form[data-mode="goods"] #goods-checkout-fields{display:grid!important}
 #checkout-form[data-mode="subscription"] #taba-checkout-fields{display:block!important}
+
+/* Checkout default is always one-time shop goods. The subscription block is opt-in only. */
+#checkout-form #taba-checkout-fields{display:none!important}
+#checkout-form #goods-checkout-fields{display:grid!important}
+#checkout-form[data-mode="subscription"] #taba-checkout-fields{display:block!important}
+#checkout-form[data-mode="subscription"] #goods-checkout-fields{display:none!important}
+#checkout-form[data-mode="goods"] #taba-checkout-fields{display:none!important}
+#checkout-form[data-mode="goods"] #goods-checkout-fields{display:grid!important}
