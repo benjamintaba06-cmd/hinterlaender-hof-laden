@@ -132,7 +132,7 @@
       notice.textContent=data?.error||"Der Zahlungsstatus konnte gerade nicht geprüft werden. Bitte kontaktiere uns mit deiner Bestellnummer.";
       return;
     }
-    if(data?.paid){
+    if(data?.failed){notice.textContent=`Bestellung #${data.orderNumber}: Die Zahlung wurde nicht abgeschlossen. Du kannst es erneut versuchen.`;return;}\n    if(data?.paid){
       notice.textContent=`Vielen Dank! Deine Bestellung #${data.orderNumber} wurde bezahlt und an den Hof übermittelt.`;
       cart=[];renderCart();await loadProducts();
     }else{
