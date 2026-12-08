@@ -27,7 +27,7 @@
   }
   function renderCart() {
     count.textContent=cart.reduce((n,x)=>n+x.qty,0);
-    document.getElementById("cart-items").innerHTML=cart.length?cart.map(x=>`<p><span>${safe(x.name)}</span><span class="cart-qty">${x.qty} \${x.name===\"Ziegenfleisch\"?\"kg\":\"×\"}</span><span class="cart-line-price">${money(x.price)}</span><strong>= ${money(x.price*x.qty)}</strong></p>`).join(""):'<p>Dein Warenkorb ist noch leer.</p>';
+    document.getElementById("cart-items").innerHTML=cart.length?cart.map(x=>`<p><span>${safe(x.name)}</span><span class="cart-qty">${x.qty} ${x.name==="Ziegenfleisch"?"kg":"×"}</span><span class="cart-line-price">${money(x.price)}</span><strong>= ${money(x.price*x.qty)}</strong></p>`).join(""):'<p>Dein Warenkorb ist noch leer.</p>';
     document.getElementById("cart-total").textContent=money(cart.reduce((n,x)=>n+x.price*x.qty,0));
     const actions=document.getElementById("cart-actions");
     actions.hidden=!cart.length;
