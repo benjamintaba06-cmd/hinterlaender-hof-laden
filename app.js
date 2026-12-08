@@ -77,10 +77,16 @@
     // Reset both checkout modes explicitly so a previous subscription form can never remain visible for shop goods.
     checkoutForm.reset();
     checkoutForm.hidden=false;
+    checkoutForm.dataset.mode=taba?"subscription":"goods";
     tabaFields.hidden=!taba;
-    tabaFields.style.display=taba?"block":"none";
     goodsFields.hidden=taba;
-    goodsFields.style.display=taba?"none":"grid";
+    tabaFields.inert=!taba;
+    goodsFields.inert=taba;
+    tabaFields.setAttribute("aria-hidden",String(!taba));
+    goodsFields.setAttribute("aria-hidden",String(taba));
+    // Inline important rules also defeat any broad legacy form styles.
+    tabaFields.style.setProperty("display",taba?"block":"none","important");
+    goodsFields.style.setProperty("display",taba?"none":"grid","important");
     tabaFields.querySelectorAll("input").forEach(el=>el.required=taba && (el.type!=="checkbox" || true));
     goodsFields.querySelectorAll("input").forEach(el=>el.required=!taba);
     status.textContent="";
