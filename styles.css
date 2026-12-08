@@ -117,3 +117,17 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 .checkout-form .consent-row input[type="checkbox"]{flex:0 0 18px;width:18px;height:18px;margin:1px 0 0;accent-color:#203b2e}
 #sumup-card{margin:12px 0;padding:14px;border:1px solid #e5e0d4;border-radius:12px;background:#fff}
 #sumup-card[hidden]{display:none}
+
+/* Cart actions and one-time Hofladen checkout */
+.cart-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.cart-actions[hidden],.checkout-form[hidden],#taba-checkout-fields[hidden],#goods-checkout-fields[hidden]{display:none!important}
+.cart-actions button,.checkout-form .primary-link{min-height:48px;border:0;border-radius:10px;padding:13px 15px;font:700 13px 'DM Sans',sans-serif;cursor:pointer}
+.secondary-action{background:#eeeadd;color:#34483a}
+.primary-action{background:var(--forest);color:#fff}
+.cart-actions button:disabled{opacity:.5;cursor:not-allowed}
+.cart-qty{color:#697568;font-size:12px}
+.checkout-form #goods-checkout-fields{display:grid;gap:9px}
+.checkout-form #goods-checkout-fields[hidden]{display:none}
+.payment-return-notice{margin:18px auto;padding:16px 20px;max-width:980px;border:1px solid #d9e2d4;border-radius:10px;background:#f1f6ed;color:#294a35;font-size:14px;line-height:1.6}
+.product-meta button:disabled{background:#e5e2d8;color:#77796f;cursor:not-allowed}
+@media(max-width:520px){.cart-actions{grid-template-columns:1fr}.cart-actions button{min-height:50px}.payment-return-notice{margin:12px;padding:14px}}
