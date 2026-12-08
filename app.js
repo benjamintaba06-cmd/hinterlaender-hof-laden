@@ -21,8 +21,8 @@
     grid.innerHTML=list.map(p=>{
       const taba=isTaba(p);
       const inStock=taba || (Number.isInteger(p.stock_quantity) && p.stock_quantity>0);
-      const price=money(Number(p.price))+(p.name==="Ziegenfleisch"?" / kg":"");
-      return `<article class="product-card"><div class="product-image${p.image_url ? " has-image" : ""}">${p.image_url ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">` : "✳"}</div><p class="eyebrow">${safe(p.category || "HOFPRODUKT")}</p><h3>${safe(p.name)}</h3><p>${safe(p.description || "")}</p><div class="product-meta"><strong>${price}</strong><button data-add="${safe(p.id)}" ${inStock?"":"disabled"}>${inStock?"In den Warenkorb":"Derzeit nicht auf Lager"}</button></div></article>`;
+      const price=money(Number(p.price))+(taba?" / Monat":p.name==="Ziegenfleisch"?" / kg":"");
+      return `<article class="product-card"><div class="product-image${p.image_url ? " has-image" : ""}">${p.image_url ? `<img src="${safe(p.image_url)}" alt="${safe(p.name)}" loading="lazy">` : "✳"}</div><p class="eyebrow">${safe(p.category || "HOFPRODUKT")}</p><h3>${safe(p.name)}</h3><p>${safe(p.description || (taba?"Monatlicher Zugang · jederzeit kündbares Monatsabo.":""))}</p><div class="product-meta"><strong>${price}</strong><button data-add="${safe(p.id)}" ${inStock?"":"disabled"}>${inStock?"In den Warenkorb":"Derzeit nicht auf Lager"}</button></div></article>`;
     }).join("");
   }
   function renderCart() {
