@@ -52,14 +52,13 @@
       <button type="button" id="go-checkout" class="primary-action">Zur Kasse</button>
     </div>
     <form id="checkout-form" class="checkout-form" hidden>
-      <div id="taba-checkout-fields" hidden>
-        <p class="checkout-note">Pedigree of Pigeons by TABA · 3,49 € pro Monat. Dieses Produkt ist ein Monatsabo und wird separat über Stripe abgerechnet.</p>
-        <label for="checkout-name">Vor- und Nachname</label><input id="checkout-name" name="name" type="text" autocomplete="name" minlength="2" maxlength="120" placeholder="Dein vollständiger Name">
-        <label for="checkout-email">E-Mail-Adresse für deinen Zugang</label><input id="checkout-email" name="email" type="email" autocomplete="email" placeholder="name@beispiel.de">
-        <label class="consent-row"><input type="checkbox" name="acceptRecurring"> Ich stimme zu, dass meine Karte für wiederkehrende Abbuchungen von 3,49 € pro Monat gespeichert wird. Das Abo verlängert sich monatlich, bis ich kündige.</label>
-        <button type="submit" class="primary-link">Monatsabo starten · 3,49 € / Monat</button>
+      <div id="digital-checkout-fields" hidden>
+        <p class="checkout-note">Pedigree of Pigeons by TABA · 10,00 € einmalig. Kein Monatsabo und keine wiederkehrenden Abbuchungen. Dein persönlicher Einladungscode wird nach bestätigter Zahlung an deine E-Mail-Adresse gesendet.</p>
+        <label for="digital-name">Vor- und Nachname</label><input id="digital-name" name="digitalName" type="text" autocomplete="name" minlength="2" maxlength="120" placeholder="Dein vollständiger Name">
+        <label for="digital-email">E-Mail-Adresse für deinen Zugang</label><input id="digital-email" name="digitalEmail" type="email" autocomplete="email" placeholder="name@beispiel.de">
+        <button type="submit" class="primary-link">Einmalig 10,00 € bezahlen</button>
       </div>
-      <div id="goods-checkout-fields">
+      <div id="goods-checkout-fields" hidden>
         <p class="checkout-note">Einmalige Hofladenbestellung · Kartenzahlung sicher über SumUp. Die Liefergebühr wird anhand der tatsächlichen Fahrstrecke ab Dietetalstraße 34, 35236 berechnet: bis 50 km 3,49 €, darüber 15,00 €.</p>
         <label for="goods-name">Vor- und Nachname</label><input id="goods-name" name="goodsName" type="text" autocomplete="name" minlength="2" maxlength="120" placeholder="Dein vollständiger Name">
         <label for="goods-email">E-Mail-Adresse</label><input id="goods-email" name="goodsEmail" type="email" autocomplete="email" placeholder="name@beispiel.de">
