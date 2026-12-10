@@ -148,3 +148,92 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 #checkout-form[data-mode="digital"] #goods-checkout-fields{display:none!important}
 #checkout-form[data-mode="goods"] #digital-checkout-fields{display:none!important}
 #checkout-form[data-mode="goods"] #goods-checkout-fields{display:grid!important}
+
+
+/* Clickable brand marks in the Hof story section */
+.story{
+  display:grid;
+  grid-template-columns:minmax(0,280px) minmax(0,1fr);
+  align-items:center;
+  gap:clamp(30px,5vw,76px);
+}
+.story-brand-links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+  align-items:stretch;
+}
+.story-brand-card{
+  min-width:0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:12px;
+  padding:12px 10px 14px;
+  border:1px solid rgba(220,202,157,.52);
+  border-radius:17px;
+  background:#fffdf7;
+  color:#203b2e;
+  text-align:center;
+  text-decoration:none;
+  box-shadow:0 9px 28px rgba(0,0,0,.12);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.story-brand-card:hover{
+  transform:translateY(-6px);
+  border-color:#d5b979;
+  box-shadow:0 16px 34px rgba(0,0,0,.2);
+}
+.story-brand-card:focus-visible{
+  outline:3px solid #d8bd83;
+  outline-offset:4px;
+}
+.story-brand-image{
+  width:100%;
+  aspect-ratio:1/1;
+  display:grid;
+  place-items:center;
+  overflow:hidden;
+  border:1px solid #e5dcc7;
+  border-radius:12px;
+  background:#fff;
+}
+.story-brand-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  padding:7px;
+  object-fit:contain;
+}
+.story-brand-name{
+  display:block;
+  font:600 11px/1.35 'DM Sans',sans-serif;
+  letter-spacing:.015em;
+}
+.story-brand-name small{
+  display:block;
+  margin-top:5px;
+  color:#788075;
+  font-size:9px;
+  font-weight:400;
+  letter-spacing:.04em;
+}
+.story-copy{min-width:0}
+.story-copy h2{max-width:600px}
+@media(max-width:760px){
+  .story{
+    grid-template-columns:1fr;
+    gap:32px;
+    padding:58px 28px;
+  }
+  .story-brand-links{
+    width:min(100%,360px);
+    margin:0 auto;
+    gap:14px;
+  }
+  .story-brand-card{padding:10px 9px 13px}
+  .story-brand-name{font-size:11px}
+  .story-copy{text-align:center}
+  .story-copy .eyebrow{text-align:center}
+  .story-copy p:last-child{margin-left:auto;margin-right:auto}
+}
