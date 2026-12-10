@@ -237,3 +237,11 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
   .story-copy .eyebrow{text-align:center}
   .story-copy p:last-child{margin-left:auto;margin-right:auto}
 }
+
+
+/* Live brand-link section: two clickable original logos beside the story copy */
+.story{display:grid!important;grid-template-columns:minmax(260px,320px) minmax(0,1fr)!important;align-items:center!important;gap:clamp(30px,5vw,76px)!important}
+.story-brand-links{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;visibility:visible!important;opacity:1!important}
+.story-brand-card{display:flex!important;visibility:visible!important;opacity:1!important}
+.story-brand-image{aspect-ratio:1/1!important}
+@media(max-width:760px){.story{grid-template-columns:1fr!important}.story-brand-links{width:min(100%,420px)!important;margin:0 auto!important}}
