@@ -140,21 +140,11 @@ section.advertising .advertising-mark small{margin-top:5px;text-align:center;fon
 .cart-remove:focus-visible{outline:2px solid #9a493d;outline-offset:3px;border-radius:4px}
 @media(max-width:560px){.cart-item-row{grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}.cart-item-row .cart-line-price{grid-column:1}.cart-item-row strong{grid-column:2;grid-row:2}.cart-remove{grid-column:1/-1}}
 
-/* Checkout mode visibility must override all generic form display rules */
-#taba-checkout-fields[hidden],#goods-checkout-fields[hidden]{display:none!important}
-#taba-checkout-fields:not([hidden]){display:block}
+/* Checkout mode visibility: the digital one-time purchase and physical shop order stay separate. */
+#digital-checkout-fields[hidden],#goods-checkout-fields[hidden]{display:none!important}
+#digital-checkout-fields:not([hidden]){display:grid}
 #goods-checkout-fields:not([hidden]){display:grid}
-
-/* Hard mode gate: only the matching checkout section can be visible */
-#checkout-form[data-mode="goods"] #taba-checkout-fields,
-#checkout-form[data-mode="subscription"] #goods-checkout-fields{display:none!important}
-#checkout-form[data-mode="goods"] #goods-checkout-fields{display:grid!important}
-#checkout-form[data-mode="subscription"] #taba-checkout-fields{display:block!important}
-
-/* Checkout default is always one-time shop goods. The subscription block is opt-in only. */
-#checkout-form #taba-checkout-fields{display:none!important}
-#checkout-form #goods-checkout-fields{display:grid!important}
-#checkout-form[data-mode="subscription"] #taba-checkout-fields{display:block!important}
-#checkout-form[data-mode="subscription"] #goods-checkout-fields{display:none!important}
-#checkout-form[data-mode="goods"] #taba-checkout-fields{display:none!important}
+#checkout-form[data-mode="digital"] #digital-checkout-fields{display:grid!important}
+#checkout-form[data-mode="digital"] #goods-checkout-fields{display:none!important}
+#checkout-form[data-mode="goods"] #digital-checkout-fields{display:none!important}
 #checkout-form[data-mode="goods"] #goods-checkout-fields{display:grid!important}
