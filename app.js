@@ -74,7 +74,7 @@
     const digital=cartIsDigital();
     const digitalFields=document.getElementById("digital-checkout-fields");
     const goodsFields=document.getElementById("goods-checkout-fields");
-    // Reset both checkout modes explicitly so a previous subscription form can never remain visible for shop goods.
+    // Explicitly isolate digital access and physical-goods checkout fields.
     checkoutForm.reset();
     checkoutForm.hidden=false;
     checkoutForm.dataset.mode=digital?"digital":"goods";
@@ -131,7 +131,7 @@
   async function loadProducts(){
     if(!client)return;
     try{
-      const {data,error}=await client.from("products").select("id,name,description,price,category,image_url,stock_quantity").eq("active",true).order("sort_order").order("created_at",{ascending:false});
+      const {data,error}=await client.from("products").select("id,name,slug,description,price,category,image_url,stock_quantity").eq("active",true).order("sort_order").order("created_at",{ascending:false});
       if(error)throw error;
       products=data||[];render();
     }catch(err){console.error("Produktkatalog konnte nicht geladen werden:",err.message);}
