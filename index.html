@@ -6,12 +6,12 @@
   <meta name="theme-color" content="#203b2e">
   <link rel="icon" type="image/svg+xml" href="assets/hinterlaender-hof-logo.svg?v=20261210-logo">
   <link rel="apple-touch-icon" href="assets/hinterlaender-hof-logo.svg?v=20261210-logo">
-  <meta name="description" content="Hinterländer Hof – Laden. Regionales vom Hof, mit Liebe ausgewählt.">
+  <meta name="description" content="Hinterländer Hof – Laden. Regionale Hofprodukte, Rassetauben, Ziegen und Pedigree of Pigeons.">
   <title>Hinterländer Hof – Laden</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=brand-links-live-20261210-2">
+  <link rel="stylesheet" href="styles.css?v=hinterlaender-brand-header-20261216">
   <script src="config.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.4"></script>
   <script defer src="app.js?v=one-time-access-10-eur"></script>
@@ -24,9 +24,24 @@
     <button class="cart-button" id="cart-open" aria-label="Warenkorb öffnen">Warenkorb <span id="cart-count">0</span></button>
   </header>
   <main id="start">
-    <section class="hero">
-      <div class="hero-copy"><p class="eyebrow">GUT. REGIONAL. VOM HOF.</p><h1>Ein Stück<br><em>Hinterland</em><br>für zuhause.</h1><p class="hero-text">Entdecke ausgewählte Produkte vom Hinterländer Hof – ehrlich, mit Sorgfalt und viel Liebe zur Heimat.</p><a class="primary-link" href="#sortiment">Zum Laden <span>→</span></a></div>
-      <div class="hero-art" role="img" aria-label="Stimmungsvolle Illustration eines Hofladens"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="barn"><div class="roof"></div><div class="barn-body"><div class="barn-door"></div><div class="barn-window"></div></div></div><div class="field-lines"></div><span class="art-note">VON HIER. FÜR DICH.</span></div>
+    <section class="brand-hero" aria-labelledby="brand-hero-title">
+      <div class="brand-hero-top">
+        <div class="brand-hero-main">
+          <img class="brand-hero-hof-logo" src="assets/hinterlaender-hof-logo.svg" alt="Hinterländer Hof – Hahn-Logo">
+          <p class="brand-hero-kicker">QUALITÄT AUS LEIDENSCHAFT</p>
+          <h1 id="brand-hero-title">HINTERLÄNDER HOF</h1>
+          <p class="brand-hero-tagline">Tradition. Qualität. Vielfalt.</p>
+        </div>
+        <div class="brand-hero-product">
+          <img src="assets/pedigree-of-pigeons-logo.svg" alt="Pedigree of Pigeons – Original-Logo">
+          <div><h2>Pedigree of Pigeons</h2><p>Der digitale Taubenstammbaum und vieles mehr.</p></div>
+        </div>
+      </div>
+      <div class="brand-hero-bottom" aria-label="Unser Angebot">
+        <span><b class="brand-hero-icon" aria-hidden="true">♧</b>Rassetauben</span>
+        <span><b class="brand-hero-icon" aria-hidden="true">♞</b>Ziegen</span>
+        <span><b class="brand-hero-icon" aria-hidden="true">✦</b>und vieles mehr</span>
+      </div>
     </section>
     <section class="trust-strip"><div><b>Mit Sorgfalt</b><span>ausgewählt</span></div><div><b>Aus der Region</b><span>für die Region</span></div><div><b>Persönlich</b><span>vom Hinterländer Hof</span></div></section>
     <section class="products-section" id="sortiment"><div class="section-heading"><div><p class="eyebrow">UNSER SORTIMENT</p><h2>Aus dem Hofladen</h2></div><p>Lieblingsstücke und gute Dinge<br>aus unserer Heimat.</p></div><div class="category-row" id="categories"><button class="category active" data-category="Alle">Alles</button><button class="category" data-category="Lebensmittel">Lebensmittel</button><button class="category" data-category="Hofprodukte">Hofprodukte</button><button class="category" data-category="Besonderes">Besonderes</button></div><div class="product-grid" id="product-grid"><div class="empty-state"><span>✳</span><h3>Unser Laden füllt sich gerade.</h3><p>Die ersten Produkte findest du bald hier.</p></div></div></section>
